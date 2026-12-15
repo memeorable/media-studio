@@ -84,15 +84,22 @@ export async function startCapture(options: StartCaptureOptions = {}): Promise<C
   // 1) Screen stream — the analog of desktopCapturer.getSources + permission gate.
   // Note: preferCurrentTab/selfBrowserSurface are Chromium extensions not in the
   // standard DisplayMediaStreamOptions type; cast via the Chrome-specific type.
-  const displayStream = await navigator.mediaDevices.getDisplayMedia({
-    video: {
-      displaySurface: 'monitor',
-      frameRate: 30
-    },
+  // Chrome throws "Self-contradictory configuration" when preferCurrentTab=true is
+  // paired with selfBrowserSurface='exclude' (or displaySurface='monitor'), so the
+  // surface hints are only set when they're consistent with the tab preference.
+  const preferCurrentTab = options.preferCurrentTab ?? true;
+  const displayOptions: DisplayMediaStreamOptions & Record<string, unknown> = {
     audio: false,
-    preferCurrentTab: options.preferCurrentTab ?? true,
-    selfBrowserSurface: options.selfBrowserSurface ? 'include' : 'exclude'
-  } as DisplayMediaStreamOptions & Record<string, unknown>);
+    preferCurrentTab
+  };
+  if (preferCurrentTab) {
+    // Tab-first mode: don't force a surface type that fights the "current tab" hint.
+    displayOptions.video = { frameRate: 30 };
+  } else {
+    displayOptions.video = { displaySurface: 'monitor', frameRate: 30 };
+    displayOptions.selfBrowserSurface = options.selfBrowserSurface ? 'include' : 'exclude';
+  }
+  const displayStream = await navigator.mediaDevices.getDisplayMedia(displayOptions);
 
   const videoTrack = displayStream.getVideoTracks()[0];
   if (!videoTrack) {
