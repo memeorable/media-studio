@@ -1,0 +1,23 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "media-studio",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "useGulp": true,
+    "componentType": "webpart",
+    "template": "react",
+    "componentName": "MediaStudio",
+    "componentDescription": "Screen recording and text-based editing studio",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.23.3",
+    "sdksVersions": {},
+    "version": "1.22.0",
+    "libraryName": "media-studio",
+    "libraryId": "2036650f-53b0-44e0-8f3b-e7346a339734",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionShortDescription": "media-studio description"
+  }
+}

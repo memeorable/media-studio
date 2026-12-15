@@ -1,0 +1,175 @@
+// Studio shell layout — Descript-style: capture bar, sessions, playback, transcript.
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 13px;
+}
+
+.errorBanner {
+  background: #fdecea;
+  border: 1px solid #f5c6cb;
+  color: #a4262c;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.captureBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f5f5f5;
+  border-radius: 6px;
+}
+
+.recordButton {
+  background: #d13438;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #b3282c;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.recording {
+    background: #2d2d2d;
+  }
+}
+
+.secondaryButton {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+
+  &:hover {
+    background: #eee;
+  }
+}
+
+.micToggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.timer {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 600;
+  color: #d13438;
+}
+
+.segmentList {
+  h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #fafafa;
+    border: 1px solid #eaeaea;
+    border-radius: 4px;
+    font-size: 13px;
+
+    &.activeSegment {
+      border-color: #0078d4;
+      background: #eff6fc;
+    }
+  }
+}
+
+.removeButton {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover {
+    background: #fdecea;
+    border-color: #d13438;
+    color: #d13438;
+  }
+}
+
+.playbackSection,
+.transcriptSection,
+.exportSection {
+  h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+  }
+}
+
+.exportHint {
+  font-size: 12px;
+  color: #666;
+  margin: 0 0 8px;
+}
+
+.exportButton {
+  background: #0078d4;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+
+  &:hover {
+    background: #106ebe;
+  }
+}
